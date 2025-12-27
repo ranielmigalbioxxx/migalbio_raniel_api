@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Stopwatch</title>
+    <link rel="stylesheet" href="stopwatch.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-stopwatch"></i> Digital Stopwatch</h1>
+                <p class="subtitle">Precision timing with lap recording</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Stopwatch Display -->
+            <section class="stopwatch-display-section">
+                <div class="stopwatch-container">
+                    <div class="time-display">
+                        <div class="digits-container">
+                            <div class="digit-block">
+                                <span class="digit" id="hoursTens">0</span>
+                                <span class="digit" id="hoursOnes">0</span>
+                            </div>
+                            <span class="colon">:</span>
+                            <div class="digit-block">
+                                <span class="digit" id="minutesTens">0</span>
+                                <span class="digit" id="minutesOnes">0</span>
+                            </div>
+                            <span class="colon">:</span>
+                            <div class="digit-block">
+                                <span class="digit" id="secondsTens">0</span>
+                                <span class="digit" id="secondsOnes">0</span>
+                            </div>
+                            <span class="milliseconds-separator">.</span>
+                            <div class="milliseconds-block">
+                                <span class="milliseconds-digit" id="millisecondsHundreds">0</span>
+                                <span class="milliseconds-digit" id="millisecondsTens">0</span>
+                                <span class="milliseconds-digit" id="millisecondsOnes">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="controls-container">
+                        <div class="main-controls">
+                            <button id="startBtn" class="control-btn start-btn">
+                                <i class="fas fa-play"></i>
+                                <span>Start</span>
+                            </button>
+                            <button id="pauseBtn" class="control-btn pause-btn" disabled>
+                                <i class="fas fa-pause"></i>
+                                <span>Pause</span>
+                            </button>
+                            <button id="lapBtn" class="control-btn lap-btn" disabled>
+                                <i class="fas fa-flag"></i>
+                                <span>Lap</span>
+                            </button>
+                            <button id="resetBtn" class="control-btn reset-btn">
+                                <i class="fas fa-redo"></i>
+                                <span>Reset</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Status Indicators -->
+                    <div class="status-indicators">
+                        <div class="status-item">
+                            <div class="status-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="status-info">
+                                <span class="status-label">Current Time</span>
+                                <span id="currentTime" class="status-value">--:--:--</span>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <div class="status-info">
+                                <span class="status-label">Lap Count</span>
+                                <span id="lapCount" class="status-value">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lap Times Section -->
+            <section class="lap-times-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-flag-checkered"></i> Lap Times</h2>
+                    <div class="lap-actions">
+                        <button id="clearLapsBtn" class="action-btn" title="Clear All Laps">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="lap-table-container">
+                    <div class="lap-table-header">
+                        <div class="lap-header-cell">#</div>
+                        <div class="lap-header-cell">Lap Time</div>
+                        <div class="lap-header-cell">Total Time</div>
+                        <div class="lap-header-cell">Difference</div>
+                    </div>
+                    
+                    <div class="lap-table-body" id="lapTableBody">
+                        <!-- Lap rows will be inserted here -->
+                        <div class="empty-laps">
+                            <i class="fas fa-flag"></i>
+                            <p>No lap times recorded yet</p>
+                            <p class="hint">Click the "Lap" button while the stopwatch is running</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lap-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Fastest Lap</span>
+                            <span id="fastestLap" class="stat-value">--:--.--</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tachometer-alt fa-rotate-180"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Slowest Lap</span>
+                            <span id="slowestLap" class="stat-value">--:--.--</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Average Lap</span>
+                            <span id="averageLap" class="stat-value">--:--.--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Simple Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>
+                    <i class="fas fa-code"></i> Digital Stopwatch Project
+                </p>
+                <p class="disclaimer">
+                    <i class="fas fa-stopwatch"></i> Precision timing tool
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="stopwatch.js"></script>
+</body>
+</html>

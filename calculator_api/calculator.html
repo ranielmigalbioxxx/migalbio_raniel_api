@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <link rel="stylesheet" href="calculator.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-calculator"></i>Calculator</h1>
+            <p class="subtitle">Perform basic and advanced calculations</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="calculator-container">
+                    <!-- Display -->
+                    <div class="display">
+                        <div class="previous-operation" id="previousOperation"></div>
+                        <input type="text" class="current-operation" id="currentOperation" value="0" readonly>
+                    </div>
+
+                    <!-- Calculator Grid -->
+                    <div class="buttons-grid">
+                        <!-- Row 1 -->
+                        <button class="btn operator" data-action="clear">C</button>
+                        <button class="btn operator" data-action="backspace">
+                            <i class="fas fa-backspace"></i>
+                        </button>
+                        <button class="btn operator" data-action="percent">%</button>
+                        <button class="btn operator" data-action="divide">/</button>
+                        
+                        <!-- Row 2 -->
+                        <button class="btn number" data-number="7">7</button>
+                        <button class="btn number" data-number="8">8</button>
+                        <button class="btn number" data-number="9">9</button>
+                        <button class="btn operator" data-action="multiply">×</button>
+                        
+                        <!-- Row 3 -->
+                        <button class="btn number" data-number="4">4</button>
+                        <button class="btn number" data-number="5">5</button>
+                        <button class="btn number" data-number="6">6</button>
+                        <button class="btn operator" data-action="subtract">-</button>
+                        
+                        <!-- Row 4 -->
+                        <button class="btn number" data-number="1">1</button>
+                        <button class="btn number" data-number="2">2</button>
+                        <button class="btn number" data-number="3">3</button>
+                        <button class="btn operator" data-action="add">+</button>
+                        
+                        <!-- Row 5 -->
+                        <button class="btn number zero" data-number="0">0</button>
+                        <button class="btn number" data-number=".">.</button>
+                        <button class="btn equals" data-action="equals">=</button>
+                    </div>
+
+                    <!-- Scientific Functions -->
+                    <div class="scientific-buttons">
+                        <button class="sci-btn" data-action="square">x²</button>
+                        <button class="sci-btn" data-action="sqrt">√</button>
+                        <button class="sci-btn" data-action="pi">π</button>
+                        <button class="sci-btn" data-action="sin">sin</button>
+                        <button class="sci-btn" data-action="cos">cos</button>
+                        <button class="sci-btn" data-action="tan">tan</button>
+                        <button class="sci-btn" data-action="log">log</button>
+                        <button class="sci-btn" data-action="ln">ln</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results History -->
+            <section class="history-section">
+                <h2><i class="fas fa-history"></i> Calculation History</h2>
+                <div class="history-container" id="historyContainer">
+                    <div class="empty-history">
+                        <i class="fas fa-calculator"></i>
+                        <p>No calculations yet</p>
+                        <p class="hint">Start calculating to see history</p>
+                    </div>
+                </div>
+                <div class="history-controls">
+                    <button id="clearHistoryBtn" class="action-btn">
+                        <i class="fas fa-trash"></i> Clear History
+                    </button>
+                    <button id="toggleHistoryBtn" class="action-btn">
+                        <i class="fas fa-eye"></i> Show History
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
